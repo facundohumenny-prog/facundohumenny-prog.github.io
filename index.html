@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://facundohumenny-prog.github.io/">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" hreflang="es" href="https://facundohumenny-prog.github.io/">
-<link rel="alternate" hreflang="en" href="https://facundohumenny-prog.github.io/en/">
+<link rel="alternate" hreflang="en" href="https://facundohumenny-prog.github.io/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://facundohumenny-prog.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c5cab'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EFH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,11 +75,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .contact span { user-select: all; }
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; font-family: var(--f-mono); font-size: 12px; background: var(--surface); }
-.lang a, .lang span { padding: 6px 12px; text-decoration: none; color: var(--ink-2); }
-.lang a:hover { color: var(--accent); }
-.lang [aria-current] { background: var(--accent); color: #fff; }
-:root[data-theme="dark"] .lang [aria-current] { color: #0e1520; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lang [aria-current] { color: #0e1520; } }
+.lang button { border: 0; background: none; padding: 6px 12px; font: inherit; color: var(--ink-2); cursor: pointer; }
+.lang button[aria-pressed="false"]:hover { color: var(--accent); }
+.lang [aria-pressed="true"] { background: var(--accent); color: #fff; }
+:root[data-theme="dark"] .lang [aria-pressed="true"] { color: #0e1520; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lang [aria-pressed="true"] { color: #0e1520; } }
 .btn-li { display: inline-flex; align-items: center; gap: 10px; width: fit-content; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; }
 .btn-li:hover { filter: brightness(1.1); }
 .btn-li svg { width: 20px; height: 20px; flex: none; }
@@ -212,7 +212,7 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; display: flex; fl
   .case-head, .flow-wrap, .tree, .chips, .case-body { break-inside: avoid; }
   .case-head { break-after: avoid; }
   .case + .case { break-before: page; }
-  section[aria-labelledby="cases-h"], section[aria-labelledby="dash-h"] { break-before: page; }
+  section[aria-labelledby$="cases-h"], section[aria-labelledby$="dash-h"] { break-before: page; }
   .case { break-inside: avoid; }
   .case-body { display: flex !important; gap: 20px; }
   .case-body > div { flex: 1 1 0; display: block !important; }
@@ -256,15 +256,25 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; display: flex; fl
 }
 @media print { .lang, .btn-li svg { display: none; } }
 @page { size: A4 landscape; margin: 10mm 0; }
+html[data-lang="en"] .wrap[lang="es"], html:not([data-lang="en"]) .wrap[lang="en"] { display: none !important; }
 </style>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search).get("lang"), s = null;
+  try { s = localStorage.getItem("lang"); } catch (e) {}
+  var l = (q === "en" || q === "es") ? q : (s === "en" ? "en" : "es");
+  document.documentElement.setAttribute("data-lang", l);
+  document.documentElement.lang = l;
+})();
+</script>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" lang="es">
 
   <header class="hero">
     <div class="topbar">
       <span class="eyebrow">Portfolio · Proyectos y resultados</span>
-      <nav class="lang" aria-label="Idioma"><span aria-current="true">ES</span><a href="en/" hreflang="en" lang="en" title="English version">EN</a></nav>
+      <nav class="lang" aria-label="Idioma / Language"><button type="button" data-set="es" lang="es">ES</button><button type="button" data-set="en" lang="en">EN</button></nav>
     </div>
     <h1>Facundo Humenny</h1>
     <div class="role">Producto, sistemas financieros y datos · SAP · Salesforce · AWS</div>
@@ -637,18 +647,390 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; display: flex; fl
   </footer>
 </div>
 
+<div class="wrap" lang="en">
+
+  <header class="hero">
+    <div class="topbar">
+      <span class="eyebrow">Portfolio · Projects and results</span>
+      <nav class="lang" aria-label="Idioma / Language"><button type="button" data-set="es" lang="es">ES</button><button type="button" data-set="en" lang="en">EN</button></nav>
+    </div>
+    <h1>Facundo Humenny</h1>
+    <div class="role">Product, financial systems and data · SAP · Salesforce · AWS</div>
+    <p class="lede">9+ years across Finance, Product, Systems and Data at Mercado Libre, Syngenta, Johnson &amp; Johnson and Itti, a digital banking fintech. I work between the business and technical teams: I understand the process, prioritize with data, take it into the system and measure the result. These are some of my projects, with what I did and what changed.</p>
+    <div class="contact">
+      <span>facundohumenny@gmail.com</span>
+      <span>Buenos Aires, Argentina</span>
+    </div>
+    <a class="btn-li" href="https://www.linkedin.com/in/facundo-humenny-74aa3950/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="currentColor" opacity=".18"/><path fill="currentColor" d="M6.2 9.5h2.6V18H6.2zM7.5 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.4 9.5h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.8 0 3.3 1.8 3.3 4.2V18h-2.6v-4c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.1V18h-2.6z"/></svg>View my LinkedIn profile</a>
+  </header>
+
+  <div class="kpis" aria-label="Key figures">
+    <div class="kpi"><b>9+</b><span>years in Finance, Systems and Data</span></div>
+    <div class="kpi"><b>7</b><span>countries in the SAP S/4HANA migration</span></div>
+    <div class="kpi"><b>6</b><span>SAP and Salesforce migrations supported</span></div>
+    <div class="kpi"><b>100+</b><span>users supported and trained across Latin America</span></div>
+  </div>
+
+  <section aria-labelledby="en-res-h">
+    <header>
+      <span class="eyebrow">Measured results</span>
+      <h2 id="en-res-h">Before and after</h2>
+      <p>Improvements measured before and after each change. Each row has its own scale because the units are different.</p>
+    </header>
+    <div class="chart" id="en-chart">
+      <div class="legend" aria-hidden="true"><span><i style="background:var(--before)"></i>Before</span><span><i style="background:var(--after)"></i>After</span></div>
+      <div id="en-rows"></div>
+      <details class="table">
+        <summary>View as table</summary>
+        <table>
+          <thead><tr><th>Metric</th><th>Before</th><th>After</th><th>Company</th></tr></thead>
+          <tbody>
+            <tr><td>Month-end close</td><td>14 h</td><td>4 h</td><td>Mercado Libre</td></tr>
+            <tr><td>Repetitive processes</td><td>16 h/week</td><td>5 h/week</td><td>Mercado Libre</td></tr>
+            <tr><td>Campaign setup</td><td>45 min</td><td>15 min</td><td>Mercado Libre</td></tr>
+            <tr><td>Claims and disputed invoices</td><td>300-400 per month</td><td>~120 per month (60-70% fewer)</td><td>Mercado Libre</td></tr>
+            <tr><td>DSO (days sales outstanding)</td><td>~200 days</td><td>90 days</td><td>Johnson &amp; Johnson</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <div class="tip" id="en-tip" hidden></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="en-cases-h">
+    <header>
+      <span class="eyebrow">Case studies</span>
+      <h2 id="en-cases-h">Selected projects</h2>
+      <p>Each case shows the context, what I did, the result and how the project unfolded.</p>
+    </header>
+
+    <div class="cases">
+
+      <article class="case">
+        <div class="case-head">
+          <div class="case-meta"><span>Itti · digital banking fintech</span><span>2026 – present</span><span>4 product teams</span><span>10 new data ingestions</span></div>
+          <h3>Product measurement from scratch for 4 platform teams</h3>
+        </div>
+        <figure class="tree" aria-label="Decision tree: with each team, define the metric and ask whether the data exists. If it exists, analyze it in SQL and build the dashboard. If not, create the ingestion: extraction to S3, classifier, Data Lake table and scheduled refresh. Both branches end in dashboards with checks and alerts.">
+          <div class="t-node">
+            <span class="n">01</span><b>Define the metric with the team</b><small>What to measure, from which source and for which goal</small>
+          </div>
+          <div class="t-q">Does the data exist in the Data Lake?</div>
+          <div class="t-branches">
+            <div class="t-branch">
+              <span class="t-tag">Yes</span>
+              <ol>
+                <li>Exploratory analysis in SQL (Athena): records, nulls, data types</li>
+                <li>Datasets and queries in QuickSight</li>
+              </ol>
+            </div>
+            <div class="t-branch own">
+              <span class="t-tag">No · ingestion owner</span>
+              <ol>
+                <li>Define how to get the data (API, endpoint or database)</li>
+                <li>Extraction to an S3 bucket and path</li>
+                <li>Classifier that standardizes the data and creates the lake table</li>
+                <li>Metadata: description and type of each field</li>
+                <li>Daily, weekly or monthly refresh, validated in development before release to production</li>
+              </ol>
+            </div>
+          </div>
+          <div class="t-node key">
+            <span class="n">02</span><b>QuickSight dashboard, with checks and alerts</b><small>Missing data, failed refreshes and consistency</small>
+          </div>
+        </figure>
+        <div class="case-body">
+          <div><h4>Context</h4><p>The platform group has 4 product teams: Mobile Core, Back Office, Design System, and Roles, Authorizations and Permissions, each with a PM, TL, EM and developers. The goal: every team measuring its product with data.</p></div>
+          <div><h4>What I did</h4><ul><li>Joined each team's meetings to understand the product, the databases and the systems.</li><li>Defined with each team what to measure and built 10 new ingestions from APIs, endpoints and databases (Jira, Mobile Core, New Relic).</li><li>Designed the Back Office tracking plan in Amplitude with the developers: events, actions, and event and user properties.</li><li>Built the metadata and the data dictionary, and classified sensitive data.</li><li>Took part in team planning: for every medium or large initiative, I brought the data to size, justify and prioritize it, with sprint goals and OKRs.</li></ul></div>
+          <div><h4>Result</h4><p class="result">Dashboards for all 4 product teams</p><p>A baseline to size the migration of the authorization engine (payments, transfers, payroll and currency exchange) and data to prioritize each team's initiatives.</p></div>
+        </div>
+        <div class="chips"><span class="chip">AWS S3</span><span class="chip">Athena</span><span class="chip">QuickSight</span><span class="chip">SQL</span><span class="chip">Amplitude</span><span class="chip">New Relic</span><span class="chip">Jira</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <div class="case-meta"><span>Mercado Libre · Mercado Ads</span><span>2022 – 2026</span><span>7 countries</span><span>6 months to first go-live</span></div>
+          <h3>SAP R/3 to S/4HANA migration across 7 countries</h3>
+        </div>
+        <div class="flow-wrap">
+          <ol class="flow" aria-label="Project stages">
+            <li><span class="box">Inventory of transactions and reports</span></li>
+            <li><span class="box key">Global vs. local gap analysis</span></li>
+            <li><span class="box key">Configuration and requirements, including VAT per country</span></li>
+            <li><span class="box">Hundreds of tests in QA and UAT</span></li>
+            <li><span class="box key">Data reconciliation R/3 vs. S/4HANA</span></li>
+            <li><span class="box">Go-live: one country per month</span></li>
+            <li><span class="box">Hypercare with controlled tests in production</span></li>
+          </ol>
+        </div>
+        <div class="case-body">
+          <div><h4>Context</h4><p>An advertising business unit with orders, billing and collections in 7 countries was moving from SAP R/3 to S/4HANA. Orders came from Salesforce, and that integration had to keep working.</p></div>
+          <div><h4>What I did</h4><ul><li>From the business side, together with IT and the consulting firm: mapped transactions, customer accounts, collections, reports, customer master data and purchase orders.</li><li>Defined the Salesforce–SAP integration: how the JSON arrived, which tables it touched and which documents were created from order to invoice.</li><li>Validated each country's migration: document counts, amounts, invoices and balances.</li><li>Tax requirements per country: VAT rates for Argentina, Chile, Colombia, Mexico and Peru, VAT and invoice legend changes, VAT-exempt export billing and dual-currency billing.</li><li>E-invoicing in Argentina: tax configuration for reporting to ARCA, the tax authority.</li><li>Training for sales and finance teams.</li></ul></div>
+          <div><h4>Result</h4><p class="result">7 countries migrated, one per month</p><p>Controlled tests in production during hypercare: a few cases that mirror daily operations, to catch issues without affecting billing.</p></div>
+        </div>
+        <div class="chips"><span class="chip">SAP S/4HANA</span><span class="chip">FI</span><span class="chip">SD</span><span class="chip">Jira</span><span class="chip">NotebookLM</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <div class="case-meta"><span>Mercado Libre · Mercado Ads</span><span>Order-to-Cash</span><span>1,000+ invoices per month</span></div>
+          <h3>Regional Order-to-Cash and month-end close from 14 to 4 hours</h3>
+        </div>
+        <div class="flow-wrap">
+          <ol class="flow" aria-label="Order-to-Cash cycle">
+            <li><span class="box">Order in Salesforce</span></li>
+            <li><span class="box key">Usage integrated from the platform</span></li>
+            <li><span class="box">Billing and credit notes</span></li>
+            <li><span class="box">Collections and aging</span></li>
+            <li><span class="box">Close with Accounting</span></li>
+          </ol>
+        </div>
+        <div class="case-body">
+          <div><h4>Context</h4><p>The cycle ran through Salesforce, SAP, billing platforms and a manual check of the monthly usage upload, across 7 countries.</p></div>
+          <div><h4>What I did</h4><ul><li>Defined and documented the end-to-end process for the regional teams.</li><li>Built the business case with work hours, errors and effort.</li><li>Drove the integration of the usage platform: each campaign pulls its usage every day through a unique key, instead of a monthly bulk upload.</li><li>Measured the result in Power BI on BigQuery.</li></ul></div>
+          <div><h4>Result</h4><p class="result">Month-end close: from 14 to 4 hours</p><p>Repetitive processes: from 16 to 5 hours per week. Forecast tracking during the month: variances were detected and worked on before the close.</p></div>
+        </div>
+        <div class="chips"><span class="chip">Salesforce</span><span class="chip">SAP</span><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">BigQuery</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <div class="case-meta"><span>Mercado Libre · Mercado Ads</span><span>Salesforce</span><span>~1-year project</span></div>
+          <h3>Custom Salesforce: from campaign to invoice</h3>
+        </div>
+        <div class="flow-wrap">
+          <ol class="flow" aria-label="Campaign cycle">
+            <li><span class="box">Budget and negotiation</span></li>
+            <li><span class="box">Acceptance via DocuSign</span></li>
+            <li><span class="box key">Usage via API and budget alerts</span></li>
+            <li><span class="box key">Close check: Salesforce vs. usage API</span></li>
+            <li><span class="box">Billing in SAP: VAT and legends</span></li>
+            <li><span class="box">Delivery and collection</span></li>
+          </ol>
+        </div>
+        <div class="case-body">
+          <div><h4>Context</h4><p>The goal: a Salesforce tailored to the business, so the sales team could spend its time selling and billing started from correct data.</p></div>
+          <div><h4>What I did</h4><ul><li>Led the design of a custom Salesforce with a consulting firm: process mapping, AS-IS / TO-BE, implementation and testing.</li><li>Defined role-based access with the systems team, with segregation of duties and cross-checks: discounts approved by a manager and customer records not editable by sales.</li><li>Budget usage alerts so sales could negotiate an increase with the client.</li><li>Automatic reallocation of unused budget across products of the same client.</li></ul></div>
+          <div><h4>Result</h4><p class="result">Campaign setup: from 45 to 15 minutes</p><p>Fewer billing errors and a 4-hour close, with bulk uploads, automations and controls.</p></div>
+        </div>
+        <div class="chips"><span class="chip">Salesforce</span><span class="chip">Salesforce Inspector</span><span class="chip">DocuSign</span><span class="chip">SAP</span><span class="chip">API</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <div class="case-meta"><span>Mercado Libre · Mercado Ads</span><span>Data-driven product</span><span>~5% of monthly campaigns</span></div>
+          <h3>From customer behavior to product: automatic budget reallocation</h3>
+        </div>
+        <div class="flow-wrap">
+          <ol class="flow" aria-label="From observation to feature">
+            <li><span class="box">Observation at close: some products capped, others underused</span></li>
+            <li><span class="box key">Finding: clients approve by total amount</span></li>
+            <li><span class="box">Client authorization in the budget approval</span></li>
+            <li><span class="box">Validation with sales</span></li>
+            <li><span class="box key">Automatic reallocation in Salesforce</span></li>
+            <li><span class="box">Result measurement</span></li>
+          </ol>
+        </div>
+        <div class="case-body">
+          <div><h4>Context</h4><p>Within the same budget, some products hit their cap before month-end while others used much less than authorized. For example, out of 100 approved, 50 used on one product and 10 on another: 40 left available.</p></div>
+          <div><h4>What I did</h4><ul><li>Analyzed usage by product and found that clients approved by total amount rather than by product.</li><li>We designed the reallocation of the remaining budget to the product that was using it, with client authorization in the approval request.</li><li>We validated it with the sales team and automated it.</li><li>We added usage alerts (for example, 90% of the budget by day 10) so sales could negotiate an increase.</li></ul></div>
+          <div><h4>Result</h4><p class="result">~5% of monthly campaigns, with more revenue</p><p>Less unspent budget and new upselling opportunities for the sales team.</p></div>
+        </div>
+        <div class="chips"><span class="chip">Salesforce</span><span class="chip">Usage API</span><span class="chip">Data analysis</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <div class="case-meta"><span>Mercado Libre · Mercado Ads</span><span>Taxes</span><span>Salesforce · SAP</span></div>
+          <h3>Tax withholding engine: automatic tax calculation on every invoice</h3>
+        </div>
+        <div class="flow-wrap">
+          <ol class="flow" aria-label="Billing with tax withholdings">
+            <li><span class="box">Order to be billed</span></li>
+            <li><span class="box key">Engine lookup: tax registry and exemptions</span></li>
+            <li><span class="box">VAT and withholding calculation</span></li>
+            <li><span class="box">Invoice, credit or debit note</span></li>
+          </ol>
+        </div>
+        <div class="case-body">
+          <div><h4>Context</h4><p>As the business grew, every invoice had to calculate VAT and gross income tax withholdings (percepciones) based on each client's tax registry status and exemptions.</p></div>
+          <div><h4>What I did</h4><ul><li>Took part in the integration so that every order, when billed, queried the engine for which withholdings to apply based on the registry and the exemptions on file.</li><li>Tested every combination of gross income tax and VAT withholdings on invoices, credit notes and debit notes.</li><li>Validated every process end to end in production.</li></ul></div>
+          <div><h4>Result</h4><p class="result">Withholdings calculated automatically on every invoice</p><p>Almost no client claims about taxes.</p></div>
+        </div>
+        <div class="chips"><span class="chip">SAP</span><span class="chip">Salesforce</span><span class="chip">VAT</span><span class="chip">Gross income tax</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <div class="case-meta"><span>Mercado Libre · Mercado Ads</span><span>Voice of the customer</span><span>300-400 claims per month</span></div>
+          <h3>Claims and disputed invoices: 60% to 70% fewer</h3>
+        </div>
+        <div class="flow-wrap">
+          <ol class="flow" aria-label="Claims handling">
+            <li><span class="box">Segmentation by root cause</span></li>
+            <li><span class="box key">Pareto priority on key accounts</span></li>
+            <li><span class="box">1-day response SLA</span></li>
+            <li><span class="box key">Fix at the source: training and customer master data</span></li>
+            <li><span class="box">Weekly follow-up</span></li>
+          </ol>
+        </div>
+        <div class="case-body">
+          <div><h4>Context</h4><p>Between 300 and 400 claims or disputed invoices per month across 7 countries. Main causes: price differences with the purchase order, unregistered discounts, taxes and usage.</p></div>
+          <div><h4>What I did</h4><ul><li>Prioritized using Pareto: most of the revenue was concentrated in a few key accounts.</li><li>Segmented claims by root cause to address the source, not just the symptom.</li><li>Training and a customer master with each client's specifics, so information was entered correctly from the start.</li><li>Standardized customer onboarding form validated against public registries and Nosis.</li></ul></div>
+          <div><h4>Result</h4><p class="result">Claims: 60% to 70% fewer</p><p>Improvement in overdue debt and accounts receivable, and rebate payments unblocked.</p></div>
+        </div>
+        <div class="chips"><span class="chip">Salesforce</span><span class="chip">Pareto</span><span class="chip">SLA</span><span class="chip">Power BI</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <div class="case-meta"><span>Mercado Libre · Mercado Ads</span><span>30+ agencies</span><span>7 countries</span></div>
+          <h3>Agency rebate program: from contract to payment</h3>
+        </div>
+        <div class="flow-wrap">
+          <ol class="flow" aria-label="Rebate cycle">
+            <li><span class="box">Annual agreement negotiated by sales</span></li>
+            <li><span class="box key">Calculation, accrual and payment rules</span></li>
+            <li><span class="box">Commission % on each Salesforce campaign</span></li>
+            <li><span class="box">Accounting accrual on each sale</span></li>
+            <li><span class="box key">Account reconciliation</span></li>
+            <li><span class="box">Payment: credit note or purchase order</span></li>
+          </ol>
+        </div>
+        <div class="case-body">
+          <div><h4>Context</h4><p>Agencies were the unit's largest clients. Each had per-invoice commissions and annual incentives based on investment tiers, and every account required document-by-document reconciliation.</p></div>
+          <div><h4>What I did</h4><ul><li>Translated each contract clause into calculation, accrual and payment rules.</li><li>Per-invoice commission via credit note, or via quarterly purchase order after reconciling the account.</li><li>Annual incentives settled at year-end, with document-by-document reconciliation.</li><li>Proactive follow-up with weekly meetings with each agency.</li></ul></div>
+          <div><h4>Result</h4><p class="result">Agency accounts reconciled and up to date</p><p>Due items handled within 15-20 days. More collections, fewer claims and faster payments to agencies.</p></div>
+        </div>
+        <div class="chips"><span class="chip">Salesforce</span><span class="chip">SAP</span><span class="chip">Reconciliations</span><span class="chip">Accruals</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <div class="case-meta"><span>Mercado Libre · Mercado Ads</span><span>SOX control</span><span>API · Salesforce · SAP · external AR system</span><span>7 countries</span></div>
+          <h3>End-to-end revenue control: from usage to collection</h3>
+        </div>
+        <figure class="pipe" aria-label="Revenue control in six stages: usage API, Salesforce, SAP, accounting document, fiscal validation and external collections system. At each hop, whatever does not flow through is broken down, justified and measured.">
+          <div class="node"><span class="n">01</span><b>Usage API</b><small>Usage, campaigns and amounts per client</small></div>
+          <div class="head"><b>Whatever does not flow through</b> is broken down by cause, justified, measured and fixed.</div>
+          <div class="go">flows</div>
+          <div class="leak"><span>Does not flow · check 1</span>Usage without a campaign in Salesforce</div>
+          <div class="node"><span class="n">02</span><b>Salesforce</b><small>Campaign with order and usage</small></div>
+          <div class="go">flows</div>
+          <div class="leak"><span>Does not flow · check 2</span>Order that did not reach SAP</div>
+          <div class="node"><span class="n">03</span><b>SAP</b><small>Order invoiced</small></div>
+          <div class="go">flows</div>
+          <div class="leak"><span>Does not flow · check 3</span>Invoice without an accounting document</div>
+          <div class="node"><span class="n">04</span><b>Accounting document</b><small>Accounting entry for each invoice</small></div>
+          <div class="go">flows</div>
+          <div class="leak"><span>Does not flow · check 4</span>Document not validated by the tax authority</div>
+          <div class="node"><span class="n">05</span><b>Fiscal validation</b><small>Invoice valid with the tax authority, in all 7 countries</small></div>
+          <div class="go">flows</div>
+          <div class="leak"><span>Does not flow · check 5</span>Invoice missing from the collections system</div>
+          <div class="node"><span class="n">06</span><b>External collections system</b><small>Receivable recorded</small></div>
+          <figcaption class="ideal"><b>The ideal:</b> the same number of cases, the same amount and the same invoices across all six stages. Every difference is identified at the stage where it happens.</figcaption>
+        </figure>
+        <div class="case-body">
+          <div><h4>Context</h4><p>Each client's usage went through six stages in different systems, from the usage platform to the external accounts receivable system. If something did not flow through at a hop, it was not billed, not validated or not collected.</p></div>
+          <div><h4>What I did</h4><ul><li>We designed a SOX control that starts from the full universe of usage and follows it through all six stages.</li><li>At each hop, an integrity check by number of cases, amount and invoices.</li><li>Whatever does not flow through is broken down by cause, justified, measured and fixed.</li><li>Defined with the systems team the SAP transactions for each profile, read-only or edit.</li></ul></div>
+          <div><h4>Result</h4><p class="result">Revenue integrity controlled at every stage</p><p>Every sale is tracked from usage to collection, with full traceability.</p></div>
+        </div>
+        <div class="chips"><span class="chip">SOX</span><span class="chip">Salesforce</span><span class="chip">SAP</span><span class="chip">API</span><span class="chip">Reconciliations</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <div class="case-meta"><span>Syngenta Group</span><span>2020 – 2022</span><span>Agribusiness · dual currency ARS/USD</span></div>
+          <h3>Automatic order release and proactive collections: overdue debt −70%</h3>
+        </div>
+        <div class="flow-wrap">
+          <ol class="flow" aria-label="Credit and collections cycle">
+            <li><span class="box key">Automatic release: no overdue debt and within the credit line</span></li>
+            <li><span class="box">The rest: case by case with sales and finance</span></li>
+            <li><span class="box key">Due dates by batch vs. contracts and payment commitments</span></li>
+            <li><span class="box">Invoice validation in advance</span></li>
+            <li><span class="box">Collection and follow-up</span></li>
+          </ol>
+        </div>
+        <div class="case-body">
+          <div><h4>Context</h4><p>Large accounts and distributors in a seasonal, crop-cycle business, with dual-currency operations and orders subject to each client's credit line.</p></div>
+          <div><h4>What I did</h4><ul><li>We configured automatic order release in SAP for clients with no overdue debt and within their credit line.</li><li>The rest were evaluated case by case: debt, payment commitments, guarantees and order size, with sales and finance.</li><li>Tracked due dates by batch against open contracts and payment commitments, and validated invoices before they fell due.</li></ul></div>
+          <div><h4>Result</h4><p class="result">Overdue debt: −70%</p><p>Faster orders and fewer claims at payment time. Invoices in pesos at Banco Nación's exchange rate, with debit notes for exchange differences.</p></div>
+        </div>
+        <div class="chips"><span class="chip">SAP SD</span><span class="chip">SAP FSCM</span><span class="chip">Excel</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <div class="case-meta"><span>Johnson &amp; Johnson</span><span>2017 – 2020</span><span>Argentina focal point</span></div>
+          <h3>SAP FSCM implementation and collections prioritization</h3>
+        </div>
+        <div class="flow-wrap">
+          <ol class="flow plain" aria-label="Prioritization logic">
+            <li><span class="box">Debt aging</span></li>
+            <li><span class="box">Amount</span></li>
+            <li><span class="box">Disputes</span></li>
+            <li><span class="box key">Prioritized worklist for each collector</span></li>
+          </ol>
+        </div>
+        <div class="case-body">
+          <div><h4>Context</h4><p>A portfolio of public and private healthcare institutions. The goal: a single database with each client's history and automatically prioritized collections.</p></div>
+          <div><h4>What I did</h4><ul><li>Requirements gathering and definition of the configuration.</li><li>Testing, documentation and key-user training, including Colombia.</li><li>Centralized log in FSCM of requested documentation, debt, responses and contacts.</li><li>Credit committees with documents classified by cause (overdue debt, follow-up, billing error, differences) to assign actions across areas.</li></ul></div>
+          <div><h4>Result</h4><p class="result">DSO: from ~200 to 90 days</p><p>Automatically prioritized collections and a single client database shared by the whole team.</p></div>
+        </div>
+        <div class="chips"><span class="chip">SAP FSCM</span><span class="chip">SAP FI</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="en-dash-h">
+    <header>
+      <span class="eyebrow">Dashboards</span>
+      <h2 id="en-dash-h">What my dashboards measured</h2>
+      <p>This is how the process control dashboard at Mercado Libre and each team's dashboards at Itti were organized. The real data belongs to the companies, so the chart shapes are illustrative only.</p>
+    </header>
+    <div class="mock" role="img" aria-label="Mockup of the process control dashboard, without real data">
+      <div class="mock-grid">
+        <div class="panel"><h5>Work hours by process</h5><p>By user and by month</p><svg viewBox="0 0 120 56" preserveAspectRatio="none"><g fill="var(--line)"><rect x="4" y="16" width="18" height="40" rx="3"/><rect x="28" y="24" width="18" height="32" rx="3"/><rect x="52" y="32" width="18" height="24" rx="3"/><rect x="76" y="38" width="18" height="18" rx="3"/><rect x="100" y="42" width="16" height="14" rx="3"/></g></svg></div>
+        <div class="panel"><h5>Data entry errors</h5><p>By country and by reason</p><svg viewBox="0 0 120 56" preserveAspectRatio="none"><polyline points="2,20 26,28 50,24 74,38 98,40 118,46" fill="none" stroke="var(--line)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="panel"><h5>Forecast vs. actual</h5><p>Variances by vertical</p><svg viewBox="0 0 120 56" preserveAspectRatio="none"><polyline points="2,40 26,30 50,32 74,22 98,18 118,12" fill="none" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/><polyline points="2,44 26,34 50,30 74,26 98,20 118,16" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round"/></svg></div>
+        <div class="panel wide"><h5>Re-invoicing</h5><p>By user, country, vertical and reason, to address root causes</p><svg viewBox="0 0 240 56" preserveAspectRatio="none"><g fill="var(--line)"><rect x="0" y="4" width="200" height="10" rx="3"/><rect x="0" y="18" width="150" height="10" rx="3"/><rect x="0" y="32" width="96" height="10" rx="3"/><rect x="0" y="46" width="60" height="10" rx="3"/></g></svg></div>
+        <div class="panel"><h5>Credit and collections</h5><p>DSO, DOB, aging, bad debt and recovery</p><svg viewBox="0 0 120 56" preserveAspectRatio="none"><g fill="var(--line)"><rect x="4" y="8" width="24" height="48" rx="3"/><rect x="34" y="20" width="24" height="36" rx="3"/><rect x="64" y="30" width="24" height="26" rx="3"/><rect x="94" y="40" width="22" height="16" rx="3"/></g></svg></div>
+      </div>
+      <p class="note">Mockup of the structure, without real data. Built with SQL models joining databases from different systems, with Power BI on BigQuery and DAX measures.</p>
+    </div>
+    <div class="mock" role="img" aria-label="What the Itti dashboards measured for each of the 4 teams, without real data">
+      <h3 class="mock-title">Itti: one dashboard per team</h3>
+      <div class="mock-grid two">
+        <div class="panel"><h5>Roles, Authorizations and Permissions</h5><p>Active companies, approval time, number of approvers, approved, rejected and delayed cases</p><svg viewBox="0 0 120 56" preserveAspectRatio="none"><g fill="var(--line)"><rect x="4" y="40" width="22" height="16" rx="3"/><rect x="34" y="30" width="22" height="26" rx="3"/><rect x="64" y="18" width="22" height="38" rx="3"/><rect x="94" y="6" width="22" height="50" rx="3"/></g></svg><p>Approval time by number of approvers</p></div>
+        <div class="panel"><h5>Mobile Core</h5><p>Unique users, uptime, errors and crash rate by device and version; affected users</p><svg viewBox="0 0 120 56" preserveAspectRatio="none"><polyline points="2,12 20,10 38,12 56,40 74,14 92,10 118,11" fill="none" stroke="var(--line)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><p>Input for war rooms</p></div>
+        <div class="panel"><h5>Back Office (Amplitude)</h5><p>Unique users, sessions, session time, engagement, successful and failed logins</p><svg viewBox="0 0 120 56" preserveAspectRatio="none"><g fill="var(--line)"><rect x="0" y="4" width="116" height="10" rx="3"/><rect x="0" y="18" width="88" height="10" rx="3"/><rect x="0" y="32" width="64" height="10" rx="3"/><rect x="0" y="46" width="48" height="10" rx="3"/></g></svg><p>Process completion funnel</p></div>
+        <div class="panel"><h5>Design System</h5><p>Number of components, library, performance and actual usage in the app</p><svg viewBox="0 0 120 56" preserveAspectRatio="none"><g fill="var(--line)"><rect x="4" y="8" width="34" height="20" rx="3"/><rect x="43" y="8" width="34" height="20" rx="3"/><rect x="82" y="8" width="34" height="20" rx="3"/><rect x="4" y="34" width="34" height="20" rx="3"/><rect x="43" y="34" width="34" height="20" rx="3" fill="none" stroke="var(--line)" stroke-width="2"/></g></svg><p>Published vs. used components</p></div>
+      </div>
+      <p class="note">Mockup of the structure, without real data. SQL in Athena on the S3 Data Lake, dashboards in QuickSight and product analytics in Amplitude.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="en-tools-h">
+    <header><span class="eyebrow">Tools</span><h2 id="en-tools-h">What I work with</h2></header>
+    <div class="tools">
+      <span class="chip">SAP S/4HANA · ECC</span><span class="chip">FI</span><span class="chip">FSCM</span><span class="chip">SD</span><span class="chip">SAP Ariba</span><span class="chip">Salesforce</span><span class="chip">SQL</span><span class="chip">Power BI · DAX</span><span class="chip">BigQuery</span><span class="chip">AWS S3 · Athena · QuickSight</span><span class="chip">Amplitude</span><span class="chip">New Relic</span><span class="chip">Jira</span><span class="chip">Confluence</span><span class="chip">Figma</span><span class="chip">NotebookLM</span><span class="chip">Cursor</span><span class="chip">Scrum · OKRs</span><span class="chip">Code reading</span>
+    </div>
+  </section>
+
+  <footer>
+    <span>Bachelor's in Business Administration and Postgraduate degree in Quantitative Methods and Data Analysis · University of Buenos Aires</span>
+    <span>Native Spanish · Advanced English (B2)</span>
+  </footer>
+</div>
+
 <script>
 (function () {
-  var data = [
-    { name: "Cierre mensual", co: "Mercado Libre", unit: "h", b: 14, a: 4, fmt: function (v) { return v + " h"; } },
-    { name: "Procesos repetitivos", co: "Mercado Libre", unit: "h/semana", b: 16, a: 5, fmt: function (v) { return v + " h/sem"; } },
-    { name: "Carga de una campaña", co: "Mercado Libre", unit: "minutos", b: 45, a: 15, fmt: function (v) { return v + " min"; } },
-    { name: "Reclamos y facturas observadas", co: "Mercado Libre", unit: "por mes", b: 350, a: 122, fmt: function (v, before) { return before ? "300-400" : "~120"; } },
-    { name: "DSO", co: "Johnson & Johnson", unit: "días", b: 200, a: 90, fmt: function (v, before) { return (before ? "~" : "") + v + " días"; } }
-  ];
-  var rows = document.getElementById("rows");
-  var tip = document.getElementById("tip");
-  var chart = document.getElementById("chart");
+  function build(p, data, L) {
+  var rows = document.getElementById(p + "rows");
+  var tip = document.getElementById(p + "tip");
+  var chart = document.getElementById(p + "chart");
   var W = 520, BH = 18, GAP = 6, LABEL = 90;
   rows.style.display = "grid"; rows.style.gap = "18px";
   data.forEach(function (d) {
@@ -660,8 +1042,8 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; display: flex; fl
     var svg = document.createElement("div");
     svg.className = "bars";
     svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", d.name + ": antes " + d.fmt(d.b, true) + ", después " + d.fmt(d.a));
-    [["Antes", d.b, "var(--before)", 0, true], ["Después", d.a, "var(--after)", 0, false]].forEach(function (s) {
+    svg.setAttribute("aria-label", d.name + ": " + L[0].toLowerCase() + " " + d.fmt(d.b, true) + ", " + L[1].toLowerCase() + " " + d.fmt(d.a));
+    [[L[0], d.b, "var(--before)", 0, true], [L[1], d.a, "var(--after)", 0, false]].forEach(function (s) {
       var hit = document.createElement("div");
       hit.className = "bar-line";
       var r = document.createElement("span");
@@ -685,6 +1067,42 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; display: flex; fl
     row.appendChild(svg);
     rows.appendChild(row);
   });
+  }
+  var dataEs = [
+    { name: "Cierre mensual", co: "Mercado Libre", unit: "h", b: 14, a: 4, fmt: function (v) { return v + " h"; } },
+    { name: "Procesos repetitivos", co: "Mercado Libre", unit: "h/semana", b: 16, a: 5, fmt: function (v) { return v + " h/sem"; } },
+    { name: "Carga de una campaña", co: "Mercado Libre", unit: "minutos", b: 45, a: 15, fmt: function (v) { return v + " min"; } },
+    { name: "Reclamos y facturas observadas", co: "Mercado Libre", unit: "por mes", b: 350, a: 122, fmt: function (v, before) { return before ? "300-400" : "~120"; } },
+    { name: "DSO", co: "Johnson & Johnson", unit: "días", b: 200, a: 90, fmt: function (v, before) { return (before ? "~" : "") + v + " días"; } }
+  ];
+  var dataEn = [
+    { name: "Month-end close", co: "Mercado Libre", unit: "h", b: 14, a: 4, fmt: function (v) { return v + " h"; } },
+    { name: "Repetitive processes", co: "Mercado Libre", unit: "h/week", b: 16, a: 5, fmt: function (v) { return v + " h/wk"; } },
+    { name: "Campaign setup", co: "Mercado Libre", unit: "minutes", b: 45, a: 15, fmt: function (v) { return v + " min"; } },
+    { name: "Claims and disputed invoices", co: "Mercado Libre", unit: "per month", b: 350, a: 122, fmt: function (v, before) { return before ? "300-400" : "~120"; } },
+    { name: "DSO", co: "Johnson & Johnson", unit: "days", b: 200, a: 90, fmt: function (v, before) { return (before ? "~" : "") + v + " days"; } }
+  ];
+  build("", dataEs, ["Antes", "Después"]);
+  build("en-", dataEn, ["Before", "After"]);
+
+  var root = document.documentElement;
+  var titles = { es: "Facundo Humenny · Portfolio", en: "Facundo Humenny · Portfolio" };
+  function setLang(l, save) {
+    root.setAttribute("data-lang", l);
+    root.lang = l;
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set") === l ? "true" : "false"); });
+    if (save) {
+      try { localStorage.setItem("lang", l); } catch (e) {}
+      var u = new URL(location.href);
+      if (l === "en") u.searchParams.set("lang", "en"); else u.searchParams.delete("lang");
+      history.replaceState(null, "", u);
+      window.scrollTo(0, 0);
+    }
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-set"), true); });
+  });
+  setLang(root.getAttribute("data-lang") || "es", false);
 })();
 </script>
 </body>
