@@ -54,11 +54,11 @@
 body {
   background: var(--bg); color: var(--ink);
   font-family: var(--f-body); font-size: 16px; line-height: 1.55;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-left: max(clamp(16px, 3vw, 40px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 3vw, 40px), env(safe-area-inset-right, 0px));
   padding-block: 40px 64px;
 }
-.wrap { max-width: 920px; margin: 0 auto; display: grid; gap: 56px; }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 56px; }
 h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.15; }
 p { margin: 0; }
 .eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
@@ -70,7 +70,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .hero { display: grid; gap: 18px; }
 .hero h1 { font-size: clamp(34px, 6vw, 52px); letter-spacing: -0.01em; }
 .hero .role { font-family: var(--f-display); font-size: 20px; color: var(--accent); font-weight: 500; }
-.hero .lede { max-width: 64ch; font-size: 17px; color: var(--ink-2); }
+.hero .lede { max-width: 80ch; font-size: 17px; color: var(--ink-2); }
 .contact { display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--f-mono); font-size: 13px; color: var(--ink-2); }
 .contact span { user-select: all; }
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -96,7 +96,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 section { display: grid; gap: 20px; }
 section > header { display: grid; gap: 6px; }
 section > header h2 { font-size: 28px; }
-section > header p { max-width: 64ch; color: var(--ink-2); }
+section > header p { max-width: 80ch; color: var(--ink-2); }
 
 /* Results chart */
 .chart { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 18px; position: relative; }
