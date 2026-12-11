@@ -6,6 +6,7 @@
 <title>Facundo Humenny · Portfolio</title>
 <meta name="description" content="Portfolio de Facundo Humenny: proyectos de SAP S/4HANA, Salesforce, procesos financieros y datos en Mercado Libre, Syngenta, Johnson & Johnson e Itti, con resultados medidos.">
 <meta name="author" content="Facundo Humenny">
+<meta name="theme-color" content="#0b1220">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Facundo Humenny · Portfolio">
 <meta property="og:description" content="Portfolio de Facundo Humenny: proyectos de SAP S/4HANA, Salesforce, procesos financieros y datos en Mercado Libre, Syngenta, Johnson & Johnson e Itti, con resultados medidos.">
@@ -22,31 +23,21 @@
 <style>
 /* Layout: a single reading column of case files; each case pairs a short narrative with the process it ran through, drawn as a flow. */
 :root {
-  --bg: #f5f7fa;
-  --surface: #ffffff;
-  --ink: #0f1b2d;
-  --ink-2: #44526a;
-  --ink-3: #6b7890;
-  --line: #d9e0ea;
-  --accent: #1c5cab;
-  --accent-soft: #e3edfa;
-  --before: #86b6ef;
-  --after: #1c5cab;
-  --leak: #b45309;
+  --bg: #0b1220;
+  --surface: #131c2e;
+  --ink: #e8edf5;
+  --ink-2: #b4c0d2;
+  --ink-3: #8794a8;
+  --line: #243149;
+  --accent: #6da7ec;
+  --on-accent: #0b1220;
+  --accent-soft: #1a2c46;
+  --before: #2a5b9e;
+  --after: #6da7ec;
+  --leak: #f0a35e;
   --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e1520; --surface: #151f2d; --ink: #e8edf5; --ink-2: #b4c0d2; --ink-3: #8794a8;
-    --line: #26344a; --accent: #6da7ec; --accent-soft: #1a2c46; --before: #1c5cab; --after: #6da7ec; --leak: #f0a35e;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0e1520; --surface: #151f2d; --ink: #e8edf5; --ink-2: #b4c0d2; --ink-3: #8794a8;
-  --line: #26344a; --accent: #6da7ec; --accent-soft: #1a2c46; --before: #1c5cab; --after: #6da7ec; --leak: #f0a35e;
   color-scheme: dark;
 }
 
@@ -77,14 +68,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; font-family: var(--f-mono); font-size: 12px; background: var(--surface); }
 .lang button { border: 0; background: none; padding: 6px 12px; font: inherit; color: var(--ink-2); cursor: pointer; }
 .lang button[aria-pressed="false"]:hover { color: var(--accent); }
-.lang [aria-pressed="true"] { background: var(--accent); color: #fff; }
-:root[data-theme="dark"] .lang [aria-pressed="true"] { color: #0e1520; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lang [aria-pressed="true"] { color: #0e1520; } }
-.btn-li { display: inline-flex; align-items: center; gap: 10px; width: fit-content; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; }
+.lang [aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.btn-li { display: inline-flex; align-items: center; gap: 10px; width: fit-content; background: var(--accent); color: var(--on-accent); padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; }
 .btn-li:hover { filter: brightness(1.1); }
 .btn-li svg { width: 20px; height: 20px; flex: none; }
-:root[data-theme="dark"] .btn-li { color: #0e1520; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-li { color: #0e1520; } }
 
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 4px; align-content: start; }
@@ -194,7 +181,7 @@ section > .mock + .mock { margin-top: 4px; }
 footer { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--ink-2); }
 @media (prefers-reduced-motion: no-preference) { .case { transition: border-color .2s; } .case:hover { border-color: var(--accent); } }
 @media print {
-  :root, :root[data-theme] { --bg: #ffffff; }
+  :root { --bg: #ffffff; --surface: #ffffff; --ink: #0f1b2d; --ink-2: #44526a; --ink-3: #6b7890; --line: #d9e0ea; --accent: #1c5cab; --on-accent: #ffffff; --accent-soft: #e3edfa; --before: #86b6ef; --after: #1c5cab; --leak: #b45309; color-scheme: light; }
   html, body { background: #ffffff; }
   body { padding: 0 12mm; font-size: 13px; }
   .wrap { max-width: none; }
